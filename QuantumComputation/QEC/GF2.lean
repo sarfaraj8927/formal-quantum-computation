@@ -51,13 +51,13 @@ def rowDot (row e : Vec) : Bool :=
 def mulVec (H : Mat) (e : Vec) : Vec :=
   H.map fun row => rowDot row e
 
-/-- Transpose of a matrix given as a list of rows. -/
-def transpose : Mat -> Mat
-  | [] => []
-  | ([] :: rows) => transpose rows
-  | ((x :: xs) :: rows) =>
-      (rows.map fun r => r.head?.getD false) ::
-        transpose (xs :: rows.map fun r => r.tail?.getD [])
+/-- Transpose of a matrix given as a list of rows. Assumes rectangular
+input (all rows equal length), as for parity-check/generator matrices;
+missing entries default to `false`. Defined by column extraction to
+avoid nested structural recursion on lists of lists. -/
+def transpose (M : Mat) : Mat :=
+  let w := M.foldl (fun acc row => max acc row.length) 0
+  (List.range w).map fun j => M.map fun row => row.getD j false
 
 /-- Matrix-matrix multiplication over GF(2). -/
 def mulMat (A B : Mat) : Mat :=

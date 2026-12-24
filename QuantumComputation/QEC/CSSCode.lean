@@ -16,7 +16,7 @@ limitations under the License.
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Data.Matrix.Notation
+public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.Data.ZMod.Basic
 public import QuantumComputation.Maths.Basis
 
