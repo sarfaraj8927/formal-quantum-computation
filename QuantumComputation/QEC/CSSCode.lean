@@ -52,10 +52,15 @@ namespace QuantumComputation.QEC
 
 /-- A CSS code on `n` qubits with `mX` X-checks and `mZ` Z-checks. -/
 structure CSSCode where
+  /-- Number of physical qubits. -/
   n : Nat
+  /-- Number of X-type checks. -/
   mX : Nat
+  /-- Number of Z-type checks. -/
   mZ : Nat
+  /-- X-sector parity-check matrix. -/
   HX : Matrix (Fin mX) (Fin n) (ZMod 2)
+  /-- Z-sector parity-check matrix. -/
   HZ : Matrix (Fin mZ) (Fin n) (ZMod 2)
   /-- Commutation/orthogonality: X and Z checks commute. -/
   orth : HX * HZᵀ = 0

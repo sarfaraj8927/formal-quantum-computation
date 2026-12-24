@@ -36,7 +36,10 @@ any decoder heuristic (belief propagation, OSD, clustering) is wrapped by
 
 namespace QuantumComputation.QEC.GF2
 
+/-- A binary vector as a list of bits (`true = 1`, `false = 0`). -/
 abbrev Vec := List Bool
+
+/-- A binary matrix as a list of row vectors. -/
 abbrev Mat := List (List Bool)
 
 /-- Parity (XOR fold) of a list of bits. -/
