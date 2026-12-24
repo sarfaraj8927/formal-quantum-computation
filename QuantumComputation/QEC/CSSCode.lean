@@ -19,6 +19,7 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.Data.ZMod.Basic
 public import QuantumComputation.Maths.Basis
+public import QuantumComputation.Maths.Matrix
 
 /-!
 # CSS codes over `ZMod 2` (Mathlib formulation)
@@ -44,6 +45,8 @@ list `mulVec` and Mathlib `Matrix.mulVec` are future work (Phase 2b).
 -/
 
 @[expose] public section
+
+open scoped Matrix
 
 namespace QuantumComputation.QEC
 
