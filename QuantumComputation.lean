@@ -50,6 +50,10 @@ public import QuantumComputation.Primitives
 public import QuantumComputation.Primitives.Hadamard
 public import QuantumComputation.Primitives.Measure
 public import QuantumComputation.Primitives.Phase
+public import QuantumComputation.QEC.CSSCode
+public import QuantumComputation.QEC.Checker
+public import QuantumComputation.QEC.GF2
+public import QuantumComputation.QEC.Hamming
 public import QuantumComputation.QuantumHoareLogic.CQAssertion
 public import QuantumComputation.QuantumHoareLogic.CQState
 public import QuantumComputation.QuantumHoareLogic.CleanAncilla
