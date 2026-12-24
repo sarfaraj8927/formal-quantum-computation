@@ -1,0 +1,41 @@
+name: QEC Lean CI
+
+# Dedicated CI for the QEC module (QuantumComputation.QEC.*).
+# Note: inherited upstream workflows are not registered on this fork
+# (actions/workflows API returns total_count=0), so this authored
+# workflow provides the compile check for the QEC development.
+
+on:
+  push:
+    branches: [main, qec-gf2-logical-decoding]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-qec:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Check all files are imported
+        run: scripts/check_all_imported.sh
+
+      - name: Fetch dependencies and the Mathlib cache
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+
+      - name: Build QEC modules
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          use-mathlib-cache: true
+          use-github-cache: false
+          build-args: 'QuantumComputation.QEC.GF2 QuantumComputation.QEC.Hamming QuantumComputation.QEC.Checker QuantumComputation.QEC.CSSCode'
